@@ -1,0 +1,82 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Content from '~/components/widgets/Content.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Om oss',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- HeroText Widget ******************* -->
+
+  <HeroText tagline="Om oss" title="Reservofficerare vid Eksjö garnison" />
+
+  <!-- Content Widget **************** -->
+
+  <Content
+    isAfterContent
+    items={[
+      {
+        title: 'Vilka vi är',
+        description:
+          'Vi är en förening för reservofficerare med anknytning till Eksjö garnison. Föreningen är en mötesplats för kunskapsutbyte, kamratskap och fortsatt utveckling inom reservofficersrollen.',
+      },
+      {
+        title: 'Vad vi gör',
+        description: 'Föreningen anordnar träffar, föredrag och informationsspridning som är relevant för medlemmarna.',
+      },
+    ]}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Föreningens syfte</h3>
+      Att vara en samlande kraft för reservofficerare vid Eksjö garnison.
+    </Fragment>
+  </Content>
+
+  <!-- Steps2 Widget ****************** -->
+
+  <Steps2
+    title="Bli medlem"
+    subtitle="Är du reservofficer med koppling till Eksjö garnison och vill bli en del av föreningen? Hör av dig till oss så berättar vi mer."
+    callToAction={{
+      text: 'Kontakta oss',
+      href: '/kontakt',
+    }}
+    items={[
+      {
+        title: 'Kamratskap',
+        description: 'Håll kontakten med andra reservofficerare och bygg vidare på nätverket från tjänstgöringen.',
+        icon: 'tabler:users',
+      },
+      {
+        title: 'Kompetensutveckling',
+        description: 'Ta del av föredrag och aktiviteter som håller din kunskap som reservofficer aktuell.',
+        icon: 'tabler:school',
+      },
+      {
+        title: 'Information',
+        description: 'Få nyheter och tillgång till föreningens dokumentarkiv direkt via webbplatsen.',
+        icon: 'tabler:file-text',
+      },
+    ]}
+  />
+
+  <!-- CallToAction Widget *********** -->
+
+  <CallToAction
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Läs våra nyheter',
+        href: '/nyheter',
+      },
+    ]}
+  >
+    <Fragment slot="title">Håll dig uppdaterad</Fragment>
+    <Fragment slot="subtitle">Nyheter, aktiviteter och dokument samlas löpande på webbplatsen.</Fragment>
+  </CallToAction>
+</Layout>

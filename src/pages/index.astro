@@ -1,0 +1,98 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features from '~/components/widgets/Features.astro';
+import Content from '~/components/widgets/Content.astro';
+import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Hem',
+  ignoreTitleTemplate: true,
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- HeroText Widget ******************* -->
+
+  <HeroText
+    tagline="Reservofficerare vid Eksjö garnison"
+    title="Samlingsplatsen för reservofficerare på Eksjö garnison"
+    subtitle="Här hittar du föreningens senaste nyheter samt ett samlat arkiv med protokoll, nyhetsbrev och annan viktig information."
+    callToAction={{ text: 'Bli medlem', href: '/kontakt' }}
+    callToAction2={{ text: 'Dokumentarkiv', href: '/dokument' }}
+  />
+
+  <!-- Features Widget *************** -->
+
+  <Features
+    id="features"
+    tagline="Föreningen"
+    title="Varför en förening?"
+    items={[
+      {
+        title: 'Representation i SVEROF',
+        description:
+          'Representation i Sveriges reservofficerare, som är kopplade till fackförbundet Reservofficersförbundet',
+        icon: 'tabler:news',
+      },
+      {
+        title: 'Roligare tjänstgöring',
+        description:
+          'Med en umgängeskrets av reservofficerare kommer det alltid finnas bekanta ansikten när du tjänstgör.',
+        icon: 'tabler:file-text',
+      },
+      {
+        title: 'Understöd',
+        description: 'Med nära band till Swedec och ING2 kan föreningen stödjas, och stödja. ',
+        icon: 'tabler:users',
+      },
+    ]}
+  />
+
+  <!-- Content Widget **************** -->
+
+  <Content
+    isReversed
+    tagline="Om föreningen"
+    title="Reservofficerare vid Eksjö garnison"
+    items={[
+      {
+        title: 'Vilka vi är',
+        description: 'En förening för reservofficerare med koppling till Eksjö garnison.',
+      },
+      {
+        title: 'Vad vi gör',
+        description: 'Träffar, föredrag, informationsspridning',
+      },
+    ]}
+    callToAction={{
+      text: 'Läs mer om föreningen',
+      href: '/om-oss',
+    }}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Om föreningen</h3>
+      En samlande kraft för reservofficerare vid Eksjö garnison.
+    </Fragment>
+  </Content>
+
+  <!-- CallToAction Widget *********** -->
+
+  <CallToAction
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Bli medlem',
+        href: '/kontakt',
+      },
+    ]}
+  >
+    <Fragment slot="title">Vill du bli medlem?</Fragment>
+    <Fragment slot="subtitle">Är du reservofficer med anknytning till Eksjö garnison? Hör av dig till oss.</Fragment>
+  </CallToAction>
+  <!-- HighlightedPosts Widget ******* -->
+
+  <BlogLatestPosts title="Senaste nyheterna" />
+</Layout>

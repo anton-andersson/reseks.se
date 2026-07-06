@@ -1,0 +1,34 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+const metadata = {
+  title: 'Kontakt',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- HeroText Widget ******************* -->
+
+  <HeroText tagline="Kontakt" title="Hör av dig till oss" />
+
+  <!-- Features2 Widget ************** -->
+
+  <Features2
+    title="Kontaktvägar"
+    subtitle="Har du frågor om föreningen, medlemskap eller vill bidra med material till nyheter eller dokumentarkivet? Hör av dig!"
+    items={[
+      {
+        title: 'E-post',
+        description: 'kontakt@reseks.se',
+        icon: 'tabler:mail',
+      },
+      {
+        title: 'Medlemskap',
+        description: 'Vill du bli medlem eller har frågor om ditt medlemskap? Kontakta oss på e-post ovan.',
+        icon: 'tabler:users',
+      },
+    ]}
+  />
+</Layout>
